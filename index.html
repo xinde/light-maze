@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e20">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="旋转镜面，反射星光。探索分光器与星门，点亮 36 座光影迷阵里的每颗宝石。">
+  <title>光影迷阵</title>
+  <link rel="icon" href="./icons/prism.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="soundOn" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M15.5 9Q18 12 15.5 15M18.5 5.5Q24 12 18.5 18.5"/></symbol>
+    <symbol id="soundOff" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 10L21 15M21 10L16 15"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2C9.8 5.8 15 6 15 9C15 11 12 11.5 12 13.5M12 16.6v.1"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M8.5 4L3 9.5L8.5 15M4 9.5H15A5 5 0 0 1 15 19.5H9"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 4.5V10H9M4 9A8.5 8.5 0 1 1 4.5 16"/></symbol>
+    <symbol id="hint" viewBox="0 0 24 24"><path d="M9 17.5C9 14.3 5.5 13.4 5.5 9A6.5 6.5 0 0 1 18.5 9C18.5 13.4 15 14.3 15 17.5ZM10 21H14M12 17V12L10 10M12 12L14 10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6L18 18 M6 18L18 6"/></symbol>
+    <symbol id="jewel" viewBox="0 0 24 24"><path d="M6 4H18L22 10L12 21L2 10Z M2 10H22M9 10L12 4L15 10L12 21Z"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <h1><img src="./icons/mark.svg" alt="">光影迷阵</h1>
+      <button id="audio" aria-label="关闭音效"><svg><use href="#soundOn"/></svg></button>
+      <button id="how" aria-label="玩法说明"><svg><use href="#help"/></svg></button>
+    </header>
+    <section class="play">
+      <div class="stats">
+        <div class="stage"><b id="num">01</b><span id="chapter"></span></div>
+        <div class="score">步数 <b id="steps">0</b></div>
+        <div class="score" aria-label="已点亮宝石"><svg><use href="#jewel"/></svg><b id="count"></b></div>
+      </div>
+      <div class="frame">
+        <div id="board" role="group" aria-label="光路棋盘"></div>
+      </div>
+      <p id="tip" aria-live="polite"></p>
+      <nav aria-label="游戏操作">
+        <button id="select"><svg><use href="#grid"/></svg>选关</button>
+        <button id="undo"><svg><use href="#back"/></svg>撤销</button>
+        <button id="restart"><svg><use href="#reset"/></svg>重来</button>
+        <button id="guide"><svg><use href="#hint"/></svg>提示</button>
+      </nav>
+    </section>
+  </main>
+  <dialog aria-labelledby="title">
+    <div class="dialogTop">
+      <h2 id="title"></h2>
+      <button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
